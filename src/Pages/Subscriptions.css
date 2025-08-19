@@ -1,0 +1,462 @@
+/* =====================
+   Theme Variables
+===================== */
+:root {
+  --green-primary: #43a047;
+  --green-dark: #2e7d32;
+  --green-light: #dcedc8;
+  --green-deep: #1b5e20;
+  --amber: #fbc02d;
+  --red: #ef5350;
+  --text-dark: #37474f;
+  --text-heading: #2e7d32;
+  --text-muted: #607d8b;
+  --shadow-light: rgba(0, 0, 0, 0.05);
+  --shadow-medium: rgba(0, 0, 0, 0.1);
+  --box-radius: 20px;
+  --bar-radius: 12px;
+  --bg-gradient: linear-gradient(to bottom, #d0e9d6, #e8f5e9);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background: var(--bg-gradient);
+  font-family: 'Poppins', sans-serif;
+}
+
+/* =====================
+   Page Container
+===================== */
+.subscriptions-page {
+  background: var(--bg-gradient);
+  max-width: 500px;
+  width: 100%;
+  margin: auto;
+  padding: 2rem 1rem 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  position: relative;
+  animation: fadeInUp 0.6s ease both;
+}
+
+/* =====================
+   Top Bar
+===================== */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background-color: #ffffff;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px var(--shadow-light);
+  border-bottom: 1px solid #e0f2e9;
+}
+
+.top-bar .logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--green-primary);
+  font-family: 'Poppins', sans-serif;
+  gap: 0.6rem;
+}
+
+.top-bar .logo img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.icon-left,
+.icon-right {
+  font-size: 1.4rem;
+  color: var(--green-deep);
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.3s ease;
+  padding: 0 0.5rem;
+}
+
+.icon-left:hover,
+.icon-right:hover {
+  color: var(--green-dark);
+}
+
+.icon-left:active,
+.icon-right:active {
+  transform: scale(0.92);
+}
+
+/* =====================
+   App Title
+===================== */
+.app-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+  font-weight: 700;
+  color: var(--green-deep);
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.app-logo {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 5px;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px var(--shadow-medium);
+}
+
+/* =====================
+   Subscription Card
+===================== */
+.subscription-card {
+  background-color: #e0f2e9;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  width: 90%;
+  max-width: 400px;
+  margin: 1rem auto;
+  overflow-y: auto;
+  max-height: 400px;
+  scroll-behavior: smooth;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 0.5s ease both;
+}
+
+.subscription-card:hover {
+  transform: translateY(-6px);
+  background-color: #e6f5e7;
+}
+
+.subscription-card h2 {
+  color: var(--text-heading);
+}
+
+.subscription-card p {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.subscription-card::-webkit-scrollbar {
+  width: 6px;
+}
+
+.subscription-card::-webkit-scrollbar-thumb {
+  background-color: #59e05e;
+  border-radius: 10px;
+}
+
+/* =====================
+   Nutritional Summary
+===================== */
+.nutritional-summary {
+  background: #ffffff;
+  border-radius: var(--box-radius);
+  padding: 2rem;
+  box-shadow: 0 10px 20px var(--shadow-medium);
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  margin-top: 1rem;
+  position: relative;
+}
+
+.section-title {
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  color: var(--text-heading);
+  margin-bottom: 0.8rem;
+}
+
+.weight {
+  color: #388e3c;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+
+.graph-placeholder {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 6px solid var(--green-light);
+  padding: 0.5rem;
+  margin: 0 auto 1.5rem auto;
+  background: #f9f9f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.05);
+  animation: pulseBg 1.5s infinite ease-in-out;
+}
+
+.graph-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+/* =====================
+   Macros
+===================== */
+.macros-section {
+  text-align: left;
+  margin-top: 1rem;
+  width: 100%;
+}
+
+.macro {
+  margin-bottom: 1.8rem;
+}
+
+.macro p {
+  margin: 0 0 0.3rem 0;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.bar-container {
+  background-color: #e0e0e0;
+  height: 12px;
+  border-radius: var(--bar-radius);
+  overflow: hidden;
+  margin: 0.3rem 0;
+}
+
+.bar {
+  height: 100%;
+  border-radius: var(--bar-radius);
+  transition: width 0.4s ease-in-out;
+  animation: growBar 0.6s ease forwards;
+}
+
+.protein { background-color: #66bb6a; }
+.carbs   { background-color: var(--amber); }
+.fat     { background-color: var(--red); }
+
+.total {
+  text-align: right;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--text-muted);
+}
+
+/* =====================
+   Button
+===================== */
+.continue-button {
+  margin-top: 2rem;
+  width: 100%;
+  text-align: center;
+}
+
+.continue-button button {
+  background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+  color: white;
+  padding: 16px 30px;
+  width: 90%;
+  max-width: 400px;
+  border: none;
+  border-radius: 40px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 12px rgba(67, 160, 71, 0.25);
+  letter-spacing: 0.5px;
+}
+
+.continue-button button:hover {
+  background: linear-gradient(135deg, #388e3c, var(--green-deep));
+  transform: scale(1.03);
+  animation: pulse 0.4s ease-in-out;
+}
+
+.continue-button button:focus {
+  outline: 2px dashed var(--green-light);
+  outline-offset: 3px;
+}
+
+.continue-button button:active {
+  transform: scale(0.97);
+  box-shadow: 0 4px 10px rgba(67, 160, 71, 0.2);
+}
+
+/* =====================
+   Bottom Navigation Bar
+===================== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 500px;
+  background: rgba(255, 255, 255, 0.75);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-top: 1px solid #d6e9d7;
+  z-index: 999;
+  box-shadow: 0 -2px 6px var(--shadow-light);
+  border-radius: 20px 20px 0 0;
+  box-sizing: border-box;
+  backdrop-filter: blur(8px);
+}
+
+.bottom-nav svg {
+  font-size: 1.7rem;
+  color: var(--green-primary);
+  transition: color 0.3s ease, transform 0.2s ease;
+  cursor: pointer;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.05));
+}
+
+.bottom-nav svg:hover {
+  color: var(--green-deep);
+}
+
+.bottom-nav svg:active {
+  transform: scale(0.9);
+}
+
+.circular-chart {
+  display: block;
+  margin: 1.5rem auto;
+  max-width: 180px;
+  max-height: 180px;
+  position: relative;
+}
+
+.circular-chart .circle-bg {
+  fill: none;
+  stroke: #f0f0f0;
+  stroke-width: 10;
+}
+
+.circular-chart .circle {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+  animation: progress 1.4s ease-out forwards;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  stroke-dasharray: 0, 100;
+  transition: stroke 0.3s ease;
+}
+
+.circular-chart.green .circle {
+  stroke: url(#greenGradient);
+}
+
+.circular-chart.red .circle {
+  stroke: url(#redGradient);
+}
+
+.circular-chart.amber .circle {
+  stroke: url(#amberGradient);
+}
+
+.percentage-text {
+  fill: var(--text-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  transform: translate(0, 4px);
+}
+
+
+/* =====================
+   Animations
+===================== */
+@keyframes growBar {
+  0% { width: 0; }
+  100% { width: inherit; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseBg {
+  0%, 100% { background-color: #f9f9f9; }
+  50% { background-color: #edf7ed; }
+}
+
+@keyframes progress {
+  0% { stroke-dasharray: 0, 100; }
+  100% { stroke-dasharray: var(--dasharray); }
+}
+
+/* =====================
+   Scrollbar
+===================== */
+.subscriptions-page::-webkit-scrollbar {
+  width: 6px;
+}
+
+.subscriptions-page::-webkit-scrollbar-thumb {
+  background-color: #a5d6a7;
+  border-radius: 10px;
+}
+
+/* =====================
+   Responsive
+===================== */
+@media (max-width: 768px) {
+  .subscriptions-page {
+    padding: 1.2rem 0.8rem 100px;
+  }
+
+  .graph-placeholder {
+    width: 130px;
+    height: 130px;
+  }
+
+  .continue-button button {
+    font-size: 1rem;
+    padding: 12px 24px;
+  }
+
+  .bottom-nav svg {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .graph-placeholder {
+    width: 110px;
+    height: 110px;
+  }
+
+  .graph-placeholder img {
+    max-height: 100px;
+  }
+
+  .app-title {
+    font-size: 1.3rem;
+  }
+}

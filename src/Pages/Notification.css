@@ -1,0 +1,219 @@
+/* =====================
+   Theme Colors
+===================== */
+:root {
+  --green-primary: #43a047;
+  --green-dark: #2e7d32;
+  --green-light: #e8f5e9;
+  --green-deep: #1b5e20;
+  --amber: #fbc02d;
+  --red: #ef5350;
+  --white: #ffffff;
+  --gray: #f9f9f9;
+  --gray-border: #e0e0e0;
+  --text-dark: #263238;
+  --text-light: #777;
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* =====================
+   Page Styling
+===================== */
+.notification-page {
+  font-family: "Poppins", sans-serif;
+  background: var(--white);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+/* =====================
+   Top Bar
+===================== */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--gray-border);
+  background: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.top-bar .back-btn {
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.top-bar .back-btn:hover {
+  color: var(--green-primary);
+}
+
+.logo-text {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  text-align: center;
+  flex: 1;
+  letter-spacing: 0.3px;
+}
+
+.bell-icon {
+  font-size: 1.5rem;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.bell-icon:hover {
+  color: var(--green-primary);
+  transform: rotate(-10deg);
+}
+
+/* =====================
+   Notifications List
+===================== */
+.notifications-list {
+  padding: 16px;
+  flex: 1;
+  background: var(--gray);
+}
+
+.notification-card {
+  display: flex;
+  align-items: flex-start;
+  background: var(--white);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.notification-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.icon-circle {
+  background: var(--green-light);
+  color: var(--green-primary);
+  font-size: 1.3rem;
+  padding: 12px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.05);
+}
+
+.notification-text {
+  flex: 1;
+  margin-left: 14px;
+  line-height: 1.4;
+}
+
+.notification-text .message {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.notification-text .time {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--green-primary);
+  border-radius: 50%;
+  margin-left: 10px;
+  flex-shrink: 0;
+}
+
+/* =====================
+   Bottom Nav (Mobile fixed / Desktop inline)
+===================== */
+.bottom-nav {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 18px;
+  border-top: 1px solid var(--gray-border);
+  background: var(--white);
+  font-size: 1.4rem;
+  color: var(--text-dark);
+  height: 56px;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+  z-index: 20;
+  box-sizing: border-box;
+}
+
+.bottom-nav svg {
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.bottom-nav svg:hover {
+  color: var(--green-primary);
+  transform: scale(1.1);
+}
+
+/* Mobile: fixed bottom */
+@media (max-width: 767px) {
+  .notification-page {
+    padding-bottom: 56px; /* Space for fixed nav */
+  }
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 420px;
+    width: 100%;
+    border-radius: 0 0 12px 12px;
+  }
+}
+
+/* Desktop: container centered */
+@media (min-width: 768px) {
+  .notification-page {
+    max-width: 420px;
+    margin: auto;
+    border: 1px solid var(--gray-border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .top-bar,
+  .bottom-nav {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}
+
+/* =====================
+   Animations
+===================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

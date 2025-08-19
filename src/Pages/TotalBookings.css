@@ -1,0 +1,225 @@
+:root {
+  --green-primary: #43a047;
+  --green-dark: #2e7d32;
+  --green-light: #e8f5e9;
+  --amber: #fbc02d;
+  --blue: #039be5;
+  --red: #ef5350;
+  --gray-light: #f9fafb;
+  --gray-dark: #4a4a4a;
+  --text-dark: #263238;
+  --text-light: #6b7280;
+  --white: #ffffff;
+  --shadow-light: 0 2px 10px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.15);
+  --radius-card: 18px;
+}
+
+/* Base Layout */
+.total-bookings-page {
+  font-family: "Poppins", sans-serif;
+  background: var(--gray-light);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 80px;
+  color: var(--text-dark);
+}
+
+/* Top Bar */
+.top-bar {
+  background: var(--white);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-light);
+}
+
+/* Logo & App Name */
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--green-primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.app-name {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--green-dark);
+}
+
+/* Top Icons */
+.top-icon {
+  font-size: 22px;
+  cursor: pointer;
+  transition: transform 0.25s ease, color 0.2s ease;
+  color: var(--green-dark);
+}
+.top-icon:hover {
+  transform: scale(1.15);
+  color: var(--green-primary);
+}
+
+/* Page Title */
+.page-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 20px 18px 14px;
+  color: var(--green-dark);
+  border-left: 5px solid var(--green-primary);
+  padding-left: 12px;
+  letter-spacing: 0.5px;
+}
+
+/* Bookings Grid */
+.bookings-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 0 18px 30px;
+}
+
+/* Booking Card */
+.booking-card {
+  background: var(--white);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-light);
+  padding: 18px;
+  transition: transform 0.25s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid #f0f0f0;
+}
+.booking-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Booking Details */
+.booking-details h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin: 0 0 6px 0;
+}
+
+.booking-details p {
+  font-size: 14px;
+  color: var(--text-light);
+  margin: 2px 0;
+}
+
+/* Status Badge */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+  text-transform: capitalize;
+  letter-spacing: 0.3px;
+  width: fit-content;
+}
+
+.status.completed {
+  background-color: var(--green-light);
+  color: var(--green-dark);
+}
+.status.pending {
+  background-color: #fff7e6;
+  color: var(--amber);
+}
+.status.active {
+  background-color: #e6f4ff;
+  color: var(--blue);
+}
+.status.cancelled {
+  background-color: #ffe6e6;
+  color: var(--red);
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: var(--white);
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 0;
+  box-shadow: 0 -1px 6px rgba(0, 0, 0, 0.05);
+  z-index: 200;
+}
+
+.nav-icon {
+  color: var(--text-light);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+.nav-icon.active {
+  color: var(--green-primary);
+  font-weight: bold;
+}
+.nav-icon:hover {
+  color: var(--green-dark);
+  transform: translateY(-2px) scale(1.08);
+}
+
+/* Tablet View */
+@media (min-width: 600px) {
+  .bookings-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop View */
+@media (min-width: 900px) {
+  .total-bookings-page {
+    padding-bottom: 0;
+  }
+  .bookings-list {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 0 30px 40px;
+  }
+  .bottom-nav {
+    position: static;
+    border-top: none;
+    box-shadow: none;
+    justify-content: flex-start;
+    gap: 50px;
+    padding: 16px 40px;
+  }
+  .nav-icon {
+    flex-direction: row;
+    font-size: 14px;
+    gap: 8px;
+  }
+}

@@ -1,0 +1,258 @@
+:root {
+  --green-primary: #2e7d32;
+  --green-light: #e8f5e9;
+  --green-dark: #1b5e20;
+  --accent-orange: #ff7043;
+  --accent-yellow: #fbc02d;
+  --text-dark: #222;
+  --text-gray: #555;
+  --white: #fff;
+
+  --shadow-soft: 0 6px 18px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.16);
+
+  --transition: all 0.3s ease;
+  --glass-bg: rgba(255, 255, 255, 0.85);
+}
+
+/* Container */
+.green-container {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #ffffff, #f9f9f9);
+  padding: 24px;
+  max-width: 440px;
+  margin: auto;
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(12px);
+}
+.green-container:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-4px);
+}
+
+/* Header Card */
+.header-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.plant-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: var(--shadow-soft);
+  border: 2px solid var(--green-light);
+  transition: var(--transition);
+  background: var(--glass-bg);
+}
+.plant-icon:hover {
+  transform: scale(1.08) rotate(3deg);
+}
+.header-text h2 {
+  font-size: 20px;
+  margin: 0;
+  color: var(--green-primary);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.header-text p {
+  font-size: 14px;
+  margin: 3px 0;
+  color: var(--text-gray);
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* Image Carousel */
+.image-card {
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition);
+  position: relative;
+  width: 100%;
+  height: 230px;
+}
+.image-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: var(--shadow-hover);
+}
+.carousel-wrapper {
+  display: flex;
+  transition: transform 0.6s ease-in-out;
+  height: 100%;
+}
+.carousel-img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 18px;
+  transition: transform 0.4s ease;
+}
+.carousel-img:hover {
+  transform: scale(1.05);
+}
+
+/* Pagination Dots */
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0;
+  gap: 8px;
+}
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ccc;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.dot:hover {
+  background: var(--green-light);
+  transform: scale(1.15);
+}
+.dot.active {
+  background: var(--green-primary);
+  transform: scale(1.3);
+  box-shadow: 0 0 8px var(--green-primary);
+}
+
+/* Product Price & Rating */
+.product-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 14px 0;
+}
+.price {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent-orange);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.old-price {
+  font-size: 14px;
+  text-decoration: line-through;
+  color: #999;
+  margin-left: 10px;
+}
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.rating i {
+  color: var(--accent-yellow);
+  font-size: 15px;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.1));
+}
+
+/* Description Section */
+.description-section {
+  margin-top: 18px;
+  border-top: 1px solid #eee;
+  padding-top: 14px;
+}
+.description-section h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+.description-section p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-gray);
+  text-align: justify;
+}
+
+/* Buttons */
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 22px;
+}
+.btn-masuk,
+.btn-daftar {
+  padding: 14px;
+  font-size: 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.btn-masuk {
+  background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+  color: var(--white);
+  border: none;
+  box-shadow: var(--shadow-soft);
+}
+.btn-masuk:hover {
+  background: linear-gradient(135deg, var(--green-dark), var(--green-primary));
+  transform: translateY(-2px);
+}
+.btn-daftar {
+  background: linear-gradient(135deg, var(--accent-orange), #ff5722);
+  color: var(--white);
+  border: none;
+  box-shadow: var(--shadow-soft);
+}
+.btn-daftar:hover {
+  background: linear-gradient(135deg, #ff5722, var(--accent-orange));
+  transform: translateY(-2px);
+}
+
+/* Ripple Effect for Buttons */
+.btn-masuk::after,
+.btn-daftar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease;
+}
+.btn-masuk:active::after,
+.btn-daftar:active::after {
+  width: 200%;
+  height: 200%;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .green-container {
+    padding: 18px;
+    border-radius: 14px;
+  }
+  .carousel-img {
+    height: 190px;
+  }
+  .header-text h2 {
+    font-size: 17px;
+  }
+  .header-text p {
+    font-size: 13px;
+  }
+  .btn-masuk, 
+  .btn-daftar {
+    font-size: 14px;
+    padding: 12px;
+  }
+  .price {
+    font-size: 20px;
+  }
+}

@@ -1,0 +1,75 @@
+/* src/Pages/LandingPage.css */
+
+.landing-page {
+  height: 100vh;
+  width: 100%;
+  background-image: url("/landing page.jpeg"); /* Ensure this image is in public folder */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+}
+
+.overlay {
+  height: 100%;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.4); /* dark overlay */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3rem 1rem;
+  box-sizing: border-box;
+}
+
+.content {
+  margin-top: 5rem;
+  text-align: center;
+  color: white;
+}
+
+.content h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.content p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+.get-started {
+  margin-bottom: 3rem;
+  padding: 0.9rem 2.5rem;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #000;
+  border: none;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.get-started:hover {
+  background-color: white;
+  transform: scale(1.05);
+}
+
+/* Responsive tweaks */
+@media (min-width: 768px) {
+  .content h1 {
+    font-size: 3.5rem;
+  }
+
+  .content p {
+    font-size: 1.4rem;
+  }
+
+  .get-started {
+    font-size: 1.2rem;
+    padding: 1rem 3rem;
+  }
+}

@@ -1,0 +1,433 @@
+/* =====================
+   Theme Variables
+===================== */
+:root {
+  --green-primary: #43a047;
+  --green-dark: #2e7d32;
+  --green-light: #f4faf7; /* soft off-white with green tint */
+  --green-deep: #1b5e20;
+  --amber: #fbc02d;
+  --red: #ef5350;
+  --text-dark: #263238;
+  --text-light: #546e7a;
+  --white: #ffffff;
+  --gray: #f9f9f9; /* light neutral background */
+  --gray-border: #d1d9d7; /* subtle, softened border */
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =====================
+   Layout & Base
+===================== */
+.seed-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--green-light);
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  padding-bottom: 100px; /* space for bottom nav */
+  color: var(--text-dark);
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =====================
+   Top Bar
+===================== */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--white);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 60px;
+  box-shadow: 0 3px 14px rgba(67, 160, 71, 0.12);
+  user-select: none;
+}
+
+.logo-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  z-index: 10;
+  letter-spacing: 0.04em;
+  user-select: text;
+}
+
+/* Icons left and right */
+.icon-button.left,
+.icon-button.right {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.7rem;
+  color: var(--text-dark);
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 10px;
+  transition: var(--transition);
+  user-select: none;
+  background-color: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+}
+
+.icon-button.left {
+  left: 18px;
+}
+
+.icon-button.right {
+  right: 18px;
+}
+
+.icon-button.left:hover,
+.icon-button.right:hover {
+  color: var(--green-primary);
+  background-color: rgba(67, 160, 71, 0.12);
+  transform: translateY(-50%) scale(1.15);
+  box-shadow: 0 4px 12px rgba(67, 160, 71, 0.2);
+}
+
+/* =====================
+   Section Title
+===================== */
+.section-title {
+  text-align: center;
+  font-size: 1.3rem;
+  margin: 28px 0 20px;
+  font-weight: 700;
+  color: var(--green-deep);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  user-select: text;
+}
+
+/* =====================
+   Box Placeholder
+===================== */
+.seed-box {
+  display: flex;
+  justify-content: center;
+  margin: 24px 0 36px;
+}
+
+.box-placeholder {
+  font-size: 4.4rem;
+  background-color: var(--white);
+  width: 140px;
+  height: 140px;
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.06);
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: default;
+  user-select: none;
+}
+
+.box-placeholder:hover {
+  transform: scale(1.08);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.12);
+}
+
+/* =====================
+   Icon Grid - Fruit Items
+===================== */
+.icon-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: center;
+  margin: 0 20px 36px;
+}
+
+/* Fruit Icon Cards */
+.icon-item {
+  flex: 1 1 calc(33.33% - 14px);
+  max-width: 120px;
+  background: linear-gradient(145deg, #f3fcf3, #d4e6cd);
+  padding: 22px 16px;
+  border-radius: 24px;
+  text-align: center;
+  box-shadow:
+    5px 5px 14px rgba(67, 160, 71, 0.18),
+    -5px -5px 14px rgba(255, 255, 255, 0.85);
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+  cursor: pointer;
+  border: 1.8px solid rgba(67, 160, 71, 0.28);
+  user-select: none;
+  backdrop-filter: saturate(180%) blur(8px);
+}
+
+.icon-item:hover {
+  transform: translateY(-8px) scale(1.06);
+  box-shadow:
+    8px 8px 22px rgba(67, 160, 71, 0.38),
+    -8px -8px 22px rgba(255, 255, 255, 1);
+  background: linear-gradient(145deg, #c6ecc1, #a3d996);
+  border-color: var(--green-primary);
+}
+
+/* Fruit emoji style */
+.fruit-emoji {
+  font-size: 2.8rem;
+  background-color: #cdeacb;
+  padding: 18px;
+  border-radius: 20px;
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  box-shadow: 0 6px 16px rgba(67, 160, 71, 0.3);
+  transition: box-shadow var(--transition);
+}
+
+.icon-item:hover .fruit-emoji {
+  box-shadow: 0 8px 24px rgba(67, 160, 71, 0.55);
+}
+
+/* Fruit name text */
+.icon-item span {
+  font-size: 1rem;
+  color: var(--text-dark);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  user-select: text;
+}
+
+/* =====================
+   Description Box
+===================== */
+.main-box {
+  background: linear-gradient(135deg, #f9fef9 0%, #e9f3e8 100%);
+  margin: 0 28px 36px;
+  padding: 30px 32px 36px;
+  border-radius: 32px;
+  box-shadow:
+    0 16px 40px rgba(67, 160, 71, 0.17),
+    inset 0 0 14px rgba(255, 255, 255, 0.65);
+  text-align: center;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+  user-select: none;
+  border: 1.5px solid rgba(67, 160, 71, 0.3);
+}
+
+.main-box:hover {
+  transform: translateY(-7px);
+  box-shadow:
+    0 22px 56px rgba(67, 160, 71, 0.35),
+    inset 0 0 20px rgba(255, 255, 255, 0.9);
+  background: linear-gradient(135deg, #dbf0dc 0%, #bde3b9 100%);
+  border-color: var(--green-primary);
+}
+
+.main-box h2 {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--green-dark);
+  margin-bottom: 18px;
+  letter-spacing: 0.04em;
+  user-select: text;
+}
+
+.main-box p {
+  font-size: 1.05rem;
+  color: var(--text-light);
+  margin-bottom: 24px;
+  line-height: 1.75;
+  font-weight: 600;
+  user-select: text;
+}
+
+.subscription-duration {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--green-deep);
+  background-color: var(--green-light);
+  padding: 10px 24px;
+  border-radius: 36px;
+  display: inline-block;
+  box-shadow: 0 3px 12px rgba(67, 160, 71, 0.22);
+  user-select: none;
+}
+
+/* =====================
+   Action Row
+===================== */
+.action-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 28px 48px;
+}
+
+.cart-btn {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+  color: var(--white);
+  border: none;
+  border-radius: 56px;
+  padding: 14px 26px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  gap: 14px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 12px 28px rgba(67, 160, 71, 0.52);
+  user-select: none;
+}
+
+.cart-btn:hover {
+  background: linear-gradient(135deg, var(--green-dark), var(--green-primary));
+  box-shadow: 0 18px 42px rgba(67, 160, 71, 0.75);
+}
+
+.price-tag {
+  background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+  color: var(--white);
+  padding: 8px 18px;
+  border-radius: 24px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  box-shadow: 0 8px 16px rgba(67, 160, 71, 0.48);
+  user-select: none;
+  transition: background var(--transition);
+}
+
+.price-tag:hover {
+  background: linear-gradient(135deg, var(--green-dark), var(--green-primary));
+}
+
+/* =====================
+   Bottom Navigation
+===================== */
+.bottom-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--gray);
+  padding: 16px 0;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  z-index: 999;
+  box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.12);
+  gap: 52px;
+  user-select: none;
+}
+
+.bottom-nav-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 1.7rem;
+  color: var(--green-dark);
+  transition: var(--transition);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 16px;
+  user-select: none;
+}
+
+.bottom-nav-icon:hover,
+.bottom-nav-icon.active {
+  color: var(--green-primary);
+  background-color: var(--green-light);
+  box-shadow: 0 8px 24px rgba(67, 160, 71, 0.32);
+  transform: scale(1.15);
+}
+
+/* =====================
+   Logo container (optional)
+===================== */
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-image {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  margin-bottom: 2px;
+}
+
+/* =====================
+   Responsive Design
+===================== */
+@media (max-width: 768px) {
+  .icon-item {
+    flex: 1 1 45%;
+    max-width: 45%;
+  }
+
+  .main-box {
+    margin: 20px 24px 32px;
+    padding: 24px 24px 30px;
+  }
+
+  .top-bar {
+    padding: 12px 48px;
+  }
+
+  .bottom-nav {
+    gap: 40px;
+    padding: 14px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .icon-item {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .box-placeholder {
+    width: 110px;
+    height: 110px;
+    font-size: 3.4rem;
+  }
+
+  .main-box h2 {
+    font-size: 1.4rem;
+  }
+
+  .main-box p {
+    font-size: 1rem;
+  }
+
+  .bottom-nav {
+    gap: 28px;
+  }
+
+  .bottom-nav-icon {
+    font-size: 1.4rem;
+    padding: 6px;
+  }
+
+  .top-bar {
+    padding: 12px 36px;
+  }
+}
+
+/* Optional desktop max width */
+@media (min-width: 769px) {
+  .seed-page {
+    max-width: 600px;
+    margin: 0 auto;
+    padding-bottom: 100px;
+  }
+}
