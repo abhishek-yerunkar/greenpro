@@ -70,6 +70,8 @@ const allPlants = [
   },
 ];
 
+const categories = ["All", "Indoor", "Flowering", "Decorative"];
+
 const WaterPlant = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -102,7 +104,7 @@ const WaterPlant = () => {
         <h1>Water Plants</h1>
       </header>
 
-      {/* Search + Category Filter */}
+      {/* Search + Filter */}
       <div className="search-filter-bar">
         <div className="search-box">
           <FaSearch className="search-icon" />
@@ -114,7 +116,7 @@ const WaterPlant = () => {
           />
         </div>
         <div className="category-filter">
-          {["All", "Indoor", "Flowering", "Decorative"].map((cat) => (
+          {categories.map((cat) => (
             <button
               key={cat}
               className={selectedCategory === cat ? "active" : ""}
@@ -126,7 +128,7 @@ const WaterPlant = () => {
         </div>
       </div>
 
-      {/* Plant List */}
+      {/* Plant Grid */}
       <div className="plant-list">
         {filteredPlants.map((plant) => (
           <div key={plant.id} className="plant-card">
@@ -143,7 +145,7 @@ const WaterPlant = () => {
             {/* Plant Image */}
             <img src={plant.image} alt={plant.name} className="plant-image" />
 
-            {/* Plant Name */}
+            {/* Name */}
             <h2 className="plant-name">{plant.name}</h2>
 
             {/* Rating */}
@@ -163,13 +165,13 @@ const WaterPlant = () => {
             {/* Description */}
             <p className="plant-description">{plant.description}</p>
 
-            {/* Water Requirement */}
+            {/* Water */}
             <div className="water-amount">
               <FaTint className="water-icon" />
               <span>{plant.water}</span>
             </div>
 
-            {/* Cart Button */}
+            {/* Add to Cart */}
             <button
               className="checkout-btn"
               onClick={() => addToCart(plant)}
@@ -184,14 +186,14 @@ const WaterPlant = () => {
 
       {/* Bottom Navigation */}
       <nav className="bottom-nav">
-        <FaHome />
+        <FaHome className="active" />
         <FaStar />
         <FaBell />
         <div className="cart-icon">
           <FaShoppingCart />
           {cart.length > 0 && <span className="cart-badge">{cart.length}</span>}
         </div>
-        <FaUser className="active" />
+        <FaUser />
       </nav>
     </div>
   );

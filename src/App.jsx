@@ -1,3 +1,4 @@
+// src/App.jsx
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
@@ -21,12 +22,13 @@ import OrderPlaced from "./Pages/OrderPlaced";
 import TotalBookings from "./Pages/TotalBookings";
 import WaterPlant from "./Pages/WaterPlant";
 import PlantioPage from "./Pages/PlantioPage";
-import Alex from "./Pages/Alex"; 
-import Liora from "./Pages/Liora"; 
-import GreenGarden from "./Pages/GreenGarden"; 
-import NewBookings from "./Pages/NewBookings"; 
-import UpcomingBookings from "./Pages/UpcomingBookings"; 
-import RequestsPage from "./Pages/RequestsPage"; // ✅ Added Requests Page
+import Alex from "./Pages/Alex";
+import Liora from "./Pages/Liora";
+import GreenGarden from "./Pages/GreenGarden";
+import NewBookings from "./Pages/NewBookings";
+import UpcomingBookings from "./Pages/UpcomingBookings";
+import RequestsPage from "./Pages/RequestsPage";
+import ComplaintPage from "./Pages/ComplaintPage";
 
 function App() {
   return (
@@ -62,7 +64,8 @@ function App() {
         <Route path="/totalbookings" element={<TotalBookings />} />
         <Route path="/newbookings" element={<NewBookings />} />
         <Route path="/upcomingbookings" element={<UpcomingBookings />} />
-        <Route path="/requests" element={<RequestsPage />} /> {/* ✅ Added */}
+        <Route path="/requests" element={<RequestsPage />} />
+        <Route path="/complaints" element={<ComplaintPage />} />
 
         {/* Extra Pages */}
         <Route path="/waterplant" element={<WaterPlant />} />

@@ -1,9 +1,5 @@
 import React from "react";
 import {
-  FaHome,
-  FaHeart,
-  FaShoppingCart,
-  FaUser,
   FaBars,
   FaBell,
   FaCheckCircle,
@@ -16,11 +12,11 @@ import logo from "/greengenie logo.jpeg";
 
 const TotalBookings = () => {
   const customers = [
-    { id: 1, name: "Rahul Sharma", email: "rahul.sharma@example.com", phone: "+91 9876543210", date: "Aug 12, 2025", status: "Completed", plan: "Premium", amount: 2999, avatar: "/avatars/user1.jpg" },
-    { id: 2, name: "Priya Desai", email: "priya.desai@example.com", phone: "+91 9123456780", date: "Aug 10, 2025", status: "Pending", plan: "Standard", amount: 1499, avatar: "/avatars/user2.jpg" },
-    { id: 3, name: "Amit Verma", email: "amit.verma@example.com", phone: "+91 9988776655", date: "Aug 8, 2025", status: "Active", plan: "Premium", amount: 2999, avatar: "/avatars/user3.jpg" },
-    { id: 4, name: "Sneha Kapoor", email: "sneha.kapoor@example.com", phone: "+91 9012345678", date: "Aug 7, 2025", status: "Cancelled", plan: "Basic", amount: 999, avatar: "/avatars/user4.jpg" },
-    { id: 5, name: "Vikram Joshi", email: "vikram.joshi@example.com", phone: "+91 9123456789", date: "Aug 6, 2025", status: "Pending", plan: "Standard", amount: 1499, avatar: "/avatars/user5.jpg" },
+    { id: 1, name: "Rahul Sharma", email: "rahul.sharma@example.com", phone: "+91 9876543210", date: "Aug 12, 2025", status: "Completed", plan: "Premium", amount: 2999 },
+    { id: 2, name: "Priya Desai", email: "priya.desai@example.com", phone: "+91 9123456780", date: "Aug 10, 2025", status: "Pending", plan: "Standard", amount: 1499 },
+    { id: 3, name: "Amit Verma", email: "amit.verma@example.com", phone: "+91 9988776655", date: "Aug 8, 2025", status: "Active", plan: "Premium", amount: 2999 },
+    { id: 4, name: "Sneha Kapoor", email: "sneha.kapoor@example.com", phone: "+91 9012345678", date: "Aug 7, 2025", status: "Cancelled", plan: "Basic", amount: 999 },
+    { id: 5, name: "Vikram Joshi", email: "vikram.joshi@example.com", phone: "+91 9123456789", date: "Aug 6, 2025", status: "Pending", plan: "Standard", amount: 1499 },
   ];
 
   const getStatusIcon = (status) => {
@@ -55,10 +51,14 @@ const TotalBookings = () => {
 
       {/* Customers List */}
       <div className="bookings-list">
-        {customers.map((customer) => (
+        {customers.map((customer, index) => (
           <div className="booking-card" key={customer.id}>
             <div className="booking-avatar">
-              <img src={customer.avatar} alt={customer.name} />
+              {/* Automatically generate avatar using pravatar.cc */}
+              <img
+                src={`https://i.pravatar.cc/150?img=${index + 1}`}
+                alt={customer.name}
+              />
             </div>
             <div className="booking-details">
               <h3>{customer.name}</h3>
@@ -78,26 +78,6 @@ const TotalBookings = () => {
           </div>
         ))}
       </div>
-
-      {/* Bottom Navigation */}
-      <nav className="bottom-nav">
-        <div className="nav-icon active">
-          <FaHome />
-          <span>Home</span>
-        </div>
-        <div className="nav-icon">
-          <FaHeart />
-          <span>Favorites</span>
-        </div>
-        <div className="nav-icon">
-          <FaShoppingCart />
-          <span>Cart</span>
-        </div>
-        <div className="nav-icon">
-          <FaUser />
-          <span>Account</span>
-        </div>
-      </nav>
     </div>
   );
 };

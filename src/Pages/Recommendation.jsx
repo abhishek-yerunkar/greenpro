@@ -1,5 +1,5 @@
 // src/Pages/Recommendation.jsx
-import React from "react";
+import React, { useState } from "react";
 import "./Recommendation.css";
 import {
   FaBars,
@@ -9,8 +9,7 @@ import {
   FaChevronRight,
   FaChevronCircleRight,
   FaHome,
-  FaCrown,
-  FaShoppingBag,
+  FaShoppingCart,
   FaUser,
 } from "react-icons/fa";
 
@@ -35,8 +34,8 @@ const plantData = [
   },
   {
     id: 3,
-    name: "Free shipping",
-    size: "When ordering from 40$",
+    name: "Delivery Offer",
+    size: "Free shipping from 40$",
     price: "",
     rating: null,
     image: "/deliverylogo.png",
@@ -53,7 +52,12 @@ const plantData = [
   },
 ];
 
+const categories = ["All", "Cacti", "In pots", "Dried flowers"];
+
 const Recommendation = () => {
+  const [activeCategory, setActiveCategory] = useState("Cacti");
+  const [activeNav, setActiveNav] = useState("home");
+
   return (
     <div className="recommendation-page">
       {/* Top Bar */}
@@ -71,8 +75,12 @@ const Recommendation = () => {
 
       {/* Category Chips */}
       <div className="category-chips">
-        {["All", "Cacti", "In pots", "Dried flowers"].map((chip, i) => (
-          <button key={i} className={`chip ${i === 1 ? "active" : ""}`}>
+        {categories.map((chip, i) => (
+          <button
+            key={i}
+            className={`chip ${chip === activeCategory ? "active" : ""}`}
+            onClick={() => setActiveCategory(chip)}
+          >
             {chip}
           </button>
         ))}
@@ -80,13 +88,17 @@ const Recommendation = () => {
 
       {/* Sorting */}
       <div className="sort-row">
-        Popularity <FaChevronRight className="arrow-icon" />
+        <span>Sort by Popularity</span>
+        <FaChevronRight className="arrow-icon" />
       </div>
 
       {/* Plant Cards */}
       <div className="plant-list">
         {plantData.map((item) => (
-          <div key={item.id} className="plant-card-vertical">
+          <div
+            key={item.id}
+            className={`plant-card-vertical ${item.freeShipping ? "free-shipping" : ""}`}
+          >
             <img src={item.image} alt={item.name} className="plant-image" />
             <div className="plant-details">
               <div className="name-row">
@@ -100,7 +112,7 @@ const Recommendation = () => {
               <div className="plant-size">{item.size}</div>
               <div className="plant-price-heart">
                 <span className="plant-price">{item.price}</span>
-                <FaHeart className="heart-icon" />
+                {!item.freeShipping && <FaHeart className="heart-icon" />}
               </div>
               {item.freeShipping && (
                 <div className="free-shipping-banner">
@@ -108,18 +120,31 @@ const Recommendation = () => {
                 </div>
               )}
             </div>
-            <FaChevronCircleRight className="arrow-indicator" />
+            {!item.freeShipping && <FaChevronCircleRight className="arrow-indicator" />}
           </div>
         ))}
       </div>
 
-      {/* Bottom Nav */}
+      {/* =====================
+          Bottom Navigation
+      ====================== */}
       <div className="bottom-nav">
-        <FaHome className="nav-icon" />
-        <FaCrown className="nav-icon" />
-        <FaHeart className="nav-icon active" />
-        <FaShoppingBag className="nav-icon" />
-        <FaUser className="nav-icon" />
+        <FaHome
+          className={activeNav === "home" ? "active" : ""}
+          onClick={() => setActiveNav("home")}
+        />
+        <FaHeart
+          className={activeNav === "favorites" ? "active" : ""}
+          onClick={() => setActiveNav("favorites")}
+        />
+        <FaShoppingCart
+          className={activeNav === "cart" ? "active" : ""}
+          onClick={() => setActiveNav("cart")}
+        />
+        <FaUser
+          className={activeNav === "account" ? "active" : ""}
+          onClick={() => setActiveNav("account")}
+        />
       </div>
     </div>
   );
